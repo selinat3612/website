@@ -1,4 +1,4 @@
-# selina-tran.com
+# selinatran.com
 
 Selina Tran's portfolio: a static site built with [Zola](https://www.getzola.org) (0.23, Tera templates with components, Sass), with no theme. Selina is a UI/UX designer and owns every design decision.
 

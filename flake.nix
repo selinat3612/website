@@ -1,5 +1,5 @@
 {
-  description = "selina-tran.com: Zola site and its tooling";
+  description = "selinatran.com: Zola site and its tooling";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 

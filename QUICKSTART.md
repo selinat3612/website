@@ -7,7 +7,7 @@ GitHub Actions builds the site. Cloudflare Pages serves it. Cloudflare R2, a sto
 | | Where it goes |
 | --- | --- |
 | A [Cloudflare account](https://dash.cloudflare.com/sign-up), with a payment method for R2 | |
-| The domain `selina-tran.com`, in that Cloudflare account | |
+| The domain `selinatran.com`, in that Cloudflare account | |
 | A Cloudflare **API token** | GitHub secret `CLOUDFLARE_API_TOKEN` |
 | Your Cloudflare **account ID** | GitHub secret `CLOUDFLARE_ACCOUNT_ID` |
 
@@ -19,7 +19,7 @@ Set up your Mac first ([README](README.md#setting-up-your-mac)), then run the co
 
 Buying it from Cloudflare (**Domains** in the dashboard) is simplest, as it is then already set up. If it was bought elsewhere, add it to the Cloudflare account as a site and change its nameservers to the two Cloudflare gives you.
 
-**Using another domain?** Replace `selina-tran.com` in `base_url` and `media_url` in `zola.toml`, and in `.github/workflows/links.yml`, and use yours in the steps below.
+**Using another domain?** Replace `selinatran.com` in `base_url` and `media_url` in `zola.toml`, and in `.github/workflows/links.yml`, and use yours in the steps below.
 
 ## 2. Pages project
 
@@ -40,11 +40,11 @@ npx wrangler whoami     # shows the account ID, for step 3
 
 Push to `main`, or run **Actions → Build and deploy to Cloudflare Pages → Run workflow**. Open the run and check that its **Deploy** step ran: without the secrets it is skipped, and the run is still green.
 
-The site is now at `selina-tran-com.pages.dev`, but **its styles and links won't work until step 5**, because its links point to `selina-tran.com`.
+The site is now at `selina-tran-com.pages.dev`, but **its styles and links won't work until step 5**, because its links point to `selinatran.com`.
 
 ## 5. Connect the domain
 
-**Workers & Pages → selina-tran-com → Custom domains → Set up a domain** → `selina-tran.com`. Cloudflare adds the DNS record and certificate. Once it shows *Active*, the site is live.
+**Workers & Pages → selina-tran-com → Custom domains → Set up a domain** → `selinatran.com`. Cloudflare adds the DNS record and certificate. Once it shows *Active*, the site is live.
 
 ## 6. Bucket for videos
 
@@ -52,12 +52,12 @@ This can wait until you have a video to show.
 
 1. **R2 Object Storage** in the sidebar → enable it. It asks for a payment method even though this stays in the free tier (10 GB stored, no download charges).
 2. **Create bucket** → name `selina-tran-media`, location Automatic, Standard storage. Or `npx wrangler r2 bucket create selina-tran-media`.
-3. In the bucket: **Settings → Custom Domains → Add** → `media.selina-tran.com`. Leave **Public Development URL** (r2.dev) disabled: it is rate-limited and isn't cached.
+3. In the bucket: **Settings → Custom Domains → Add** → `media.selinatran.com`. Leave **Public Development URL** (r2.dev) disabled: it is rate-limited and isn't cached.
 4. Once that shows *Active*, test it:
 
    ```bash
    scripts/media.sh --raw README.md test/readme.txt
-   curl -I https://media.selina-tran.com/test/readme.txt     # should say 200, with a cache-control header
+   curl -I https://media.selinatran.com/test/readme.txt     # should say 200, with a cache-control header
    npx wrangler r2 object delete selina-tran-media/test/readme.txt --remote
    ```
 

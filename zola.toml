@@ -1,4 +1,4 @@
-base_url = "https://selina-tran.com"
+base_url = "https://selinatran.com"
 title = "Selina Tran"
 compile_sass = true
 build_search_index = false
@@ -19,4 +19,4 @@ social = [
 ]
 # R2 bucket for videos and other large files; content refers to them as "media:<key>"
 # (templates/components/figure.html). Upload with scripts/media.sh.
-media_url = "https://media.selina-tran.com"
+media_url = "https://media.selinatran.com"

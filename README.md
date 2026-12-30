@@ -1,4 +1,4 @@
-# selina-tran.com
+# selinatran.com
 
 Your portfolio site. It's intentionally plain right now: the pages and the publishing are in place, and the design is yours to make. You can do that by describing what you want to an AI agent, such as Claude Code, opened in the `website` folder.
 
