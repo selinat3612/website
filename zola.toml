@@ -1,0 +1,22 @@
+base_url = "https://selina-tran.com"
+title = "Selina Tran"
+compile_sass = true
+build_search_index = false
+generate_feeds = false
+minify_html = true
+
+[markdown]
+bottom_footnotes = true
+highlighting.light_theme = "github-light"
+highlighting.dark_theme = "github-dark"
+smart_punctuation = true
+
+[extra]
+# Footer links, on every page.
+social = [
+    {name = "GitHub", url = "https://github.com/selinat3612"},
+    # {name = "LinkedIn", url = "https://www.linkedin.com/in/..."},
+]
+# R2 bucket for videos and other large files; content refers to them as "media:<key>"
+# (templates/components/figure.html). Upload with scripts/media.sh.
+media_url = "https://media.selina-tran.com"

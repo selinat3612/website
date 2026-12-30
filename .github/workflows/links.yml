@@ -1,0 +1,34 @@
+name: Check external links
+
+# Weekly, so link rot shows up without blocking deploys. Opens no issues: check the run.
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  ZOLA_VERSION: "0.23.6"
+  ZOLA_SHA256: "d8f9573b7548bb46946455a6543ef9f180fa37505ecd3d5e7715a70742d9bbf9"
+
+jobs:
+  lychee:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Install Zola
+        run: |
+          curl -fLsS "https://github.com/getzola/zola/releases/download/v${ZOLA_VERSION}/zola-v${ZOLA_VERSION}-x86_64-unknown-linux-gnu.tar.gz" | tar xzf - -C /usr/local/bin
+          echo "${ZOLA_SHA256}  /usr/local/bin/zola" | shasum -a 256 -b -c --strict
+
+      - run: zola build
+
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          # Built HTML, so components and templates are expanded. The site's own links are
+          # covered by `zola check` on every push; this is for everything else.
+          args: --root-dir "$PWD/public" --exclude "^https://selina-tran\.com" --max-concurrency 8 --accept 200,206,429 public
+          fail: true

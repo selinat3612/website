@@ -1,0 +1,36 @@
+{#- The home page: content/_index.md, then the projects and hobbies. -#}
+{% extends "base.html" %}
+
+{% block main %}
+<header>
+    <h1>{{ section.title }}</h1>
+    {%- if section.extra.tagline %}<p class="tagline">{{ section.extra.tagline }}</p>{% endif %}
+    {%- if section.extra.links %}
+    <p class="links">
+        {%- for l in section.extra.links %}
+        <a href="{% if l.url is starting_with(pat = '@/') %}{{ get_url(path = l.url) | safe }}{% else %}{{ l.url | safe }}{% endif %}">{{ l.name }}</a>
+        {%- endfor %}
+    </p>
+    {%- endif %}
+</header>
+<div class="prose">
+    {{ section.content | safe }}
+</div>
+
+{%- for name in ["projects", "hobbies"] %}
+{%- set sec = get_section(path = name ~ "/_index.md") %}
+{%- if sec.pages or sec.subsections %}
+<section aria-labelledby="{{ name }}">
+    <h2 id="{{ name }}"><a href="{{ sec.permalink | safe }}">{{ sec.title }}</a></h2>
+    <div class="cards">
+        {%- for path in sec.subsections %}
+        {{ <card p={get_section(path = path)} /> }}
+        {%- endfor %}
+        {%- for p in sec.pages %}
+        {{ <card p={p} /> }}
+        {%- endfor %}
+    </div>
+</section>
+{%- endif %}
+{%- endfor %}
+{% endblock main %}

@@ -1,0 +1,72 @@
+name: Build and deploy to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  ZOLA_VERSION: "0.23.6"
+  ZOLA_SHA256: "d8f9573b7548bb46946455a6543ef9f180fa37505ecd3d5e7715a70742d9bbf9"
+  PAGES_PROJECT: selina-tran-com
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      BRANCH: ${{ github.head_ref || github.ref_name }}
+      BASE_REF: ${{ github.base_ref }}
+      BEFORE: ${{ github.event.before }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # check-blobs.sh reads every commit in the push
+
+      # Enforced here as well as in pre-commit, which --no-verify or a missing dev shell skips.
+      - name: No videos or oversized files in git
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
+            range="origin/$BASE_REF..HEAD"
+          elif [ -n "$BEFORE" ] && git cat-file -e "$BEFORE" 2>/dev/null; then
+            range="$BEFORE..HEAD"
+          else
+            range="HEAD" # first push, force-push or manual run: check everything
+          fi
+          scripts/check-blobs.sh "$range"
+
+      - name: media:<key> files exist in R2
+        run: scripts/check-media.sh
+
+      - name: Install Zola
+        run: |
+          curl -fLsS "https://github.com/getzola/zola/releases/download/v${ZOLA_VERSION}/zola-v${ZOLA_VERSION}-x86_64-unknown-linux-gnu.tar.gz" | tar xzf - -C /usr/local/bin
+          echo "${ZOLA_SHA256}  /usr/local/bin/zola" | shasum -a 256 -b -c --strict
+
+      - name: Check templates and internal links
+        run: zola check --skip-external-links
+
+      - name: Build site
+        # Production uses base_url from zola.toml. Previews are built for the branch alias
+        # (https://<branch>.<project>.pages.dev) so their CSS and links resolve there.
+        run: |
+          if [ "$BRANCH" = "main" ] && [ "$GITHUB_EVENT_NAME" != "pull_request" ]; then
+            zola build
+          else
+            alias=$(echo "$BRANCH" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9-]/-/g' | cut -c1-28 | sed 's/-*$//')
+            zola build --base-url "https://${alias}.${PAGES_PROJECT}.pages.dev"
+          fi
+
+      - name: Deploy
+        # Skip on PRs from forks / before secrets are configured.
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
+        run: npx --yes wrangler@4 pages deploy public --project-name="$PAGES_PROJECT" --branch="$BRANCH"

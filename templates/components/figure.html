@@ -1,0 +1,68 @@
+{#- Images and videos in a page.
+
+        {% <figure src={['before.png', 'after.png']} alt={['...', '...']} subcaption={['Before', 'After']}> %}
+        Caption.
+        {% </figure> %}
+
+    * PNG and JPEG files next to the page are served as resized WebP (800 and 1600 px wide, never wider
+      than the original), with width and height set so the page doesn't jump. The original stays in git as
+      the source. Images over 800 px wide, and SVGs, link to the larger file.
+    * A src starting with "media:" is a file in the R2 media bucket (config.extra.media_url),
+      e.g. src={['media:checkout/demo.mp4']}. Videos there get "<name>.jpg" as their poster,
+      which scripts/media.sh uploads alongside.
+    * Videos must come from R2: a local .mp4 or .webm fails the build. They default to `controls preload="metadata"`;
+      pass source_attributes={['autoplay muted loop playsinline']} for a GIF-like loop.
+-#}
+{% component figure(src: array, alt = [], subcaption = [], source_attributes = [], @page = none, @section = none, @config = none) -%}
+{%- set this = page or section %}
+<figure>
+{%- if src | length > 1 %}
+    <div class="figure-group">
+{%- endif %}
+{%- for item in src %}
+    {%- if src | length > 1 %}
+        <figure>
+    {%- endif %}
+    {%- set remote = item is starting_with(pat = 'media:') %}
+    {%- if remote %}
+        {%- set url = config.extra.media_url ~ "/" ~ (item | replace(from = 'media:', to = '')) %}
+    {%- else %}
+        {%- set url = get_url(path = this.path ~ item) %}
+    {%- endif %}
+    {%- set lower = item | lower %}
+    {%- if lower is ending_with(pat = '.mp4') or lower is ending_with(pat = '.webm') %}
+        {%- if not remote %}{{ throw(message = "figure: " ~ this.path ~ item ~ " is a video in git; upload it with scripts/media.sh and use src={['media:<key>']}") }}{% endif %}
+        {%- set poster = "" %}
+        {%- if remote %}{% set poster = ' poster="' ~ (url | regex_replace(pattern = '[.][a-z0-9]+$', rep = '.jpg')) ~ '"' %}{% endif %}
+        <video{{ poster | safe }} {{ (source_attributes | nth(n = loop.index0)) or 'controls preload="metadata"' | safe }}>
+        <source src="{{ url | safe }}" type="video/{% if lower is ending_with(pat = '.webm') %}webm{% else %}mp4{% endif %}">
+        </video>
+    {%- elif not remote and (lower is ending_with(pat = '.png') or lower is ending_with(pat = '.jpg') or lower is ending_with(pat = '.jpeg')) %}
+        {%- set file = this.colocated_path ~ item %}
+        {%- set meta = get_image_metadata(path = file) %}
+        {%- set w = 1600 %}{% if meta.width < 1600 %}{% set w = meta.width %}{% endif %}
+        {%- set big = resize_image(path = file, width = w, op = "fit_width", format = "webp", quality = 90) %}
+        {%- if meta.width > 800 %}
+            {%- set small = resize_image(path = file, width = 800, op = "fit_width", format = "webp", quality = 90) %}
+        <a href="{{ big.url | safe }}"><img alt="{{ alt | nth(n = loop.index0) }}" src="{{ big.url | safe }}" srcset="{{ small.url | safe }} 800w, {{ big.url | safe }} {{ big.width }}w" sizes="(max-width: 60rem) 100vw, 60rem" width="{{ big.width }}" height="{{ big.height }}" loading="lazy" decoding="async"></a>
+        {%- else %}
+        <img alt="{{ alt | nth(n = loop.index0) }}" src="{{ big.url | safe }}" width="{{ big.width }}" height="{{ big.height }}" loading="lazy" decoding="async">
+        {%- endif %}
+    {%- else %}
+        <a href="{{ url | safe }}"><img alt="{{ alt | nth(n = loop.index0) }}" src="{{ url | safe }}" loading="lazy" decoding="async"></a>
+    {%- endif %}
+    {%- if subcaption %}
+        <figcaption>{{ subcaption | nth(n = loop.index0) | markdown(inline = true) | safe }}</figcaption>
+    {%- endif %}
+    {%- if src | length > 1 %}
+        </figure>
+    {%- endif %}
+{%- endfor %}
+{%- if src | length > 1 %}
+    </div>
+{%- endif %}
+{%- if body %}
+    <figcaption>{{ body | markdown(inline = true) | safe }}</figcaption>
+{%- endif %}
+</figure>
+{%- endcomponent figure %}

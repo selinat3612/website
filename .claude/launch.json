@@ -1,0 +1,32 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "zola",
+      "runtimeExecutable": "nix",
+      "runtimeArgs": [
+        "develop",
+        "-c",
+        "zola",
+        "serve",
+        "--port",
+        "1111"
+      ],
+      "port": 1111
+    },
+    {
+      "name": "zola-drafts",
+      "runtimeExecutable": "nix",
+      "runtimeArgs": [
+        "develop",
+        "-c",
+        "zola",
+        "serve",
+        "--port",
+        "1113",
+        "--drafts"
+      ],
+      "port": 1113
+    }
+  ]
+}

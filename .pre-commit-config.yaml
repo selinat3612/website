@@ -1,0 +1,51 @@
+# Git hooks. `nix develop` (or direnv) installs them; run all by hand with
+#   pre-commit run --all-files
+# The local hooks use tools from the dev shell (flake.nix), so commit from inside it.
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      # Videos and other big files go to R2 (scripts/media.sh), not git.
+      - id: check-added-large-files
+        args: [--maxkb=2048]
+      - id: check-merge-conflict
+      - id: check-toml
+      - id: check-yaml
+      - id: end-of-file-fixer
+        exclude: \.(png|jpe?g|webp|svg)$
+      - id: trailing-whitespace
+        exclude: \.(png|jpe?g|webp|svg)$
+
+  - repo: local
+    hooks:
+      - id: no-media-in-git
+        name: no videos, archives or design source files in git
+        language: fail
+        entry: "Upload videos with scripts/media.sh and refer to them as media:<key>; export design files to PNG or SVG. Blocked file:"
+        files: (?i)\.(mp4|m4v|mov|webm|mkv|avi|gif|zip|tar|gz|7z|psd|ai|fig|sketch|xd)$
+
+      - id: media-uploaded
+        name: media:<key> files exist in R2
+        language: system
+        entry: scripts/check-media.sh
+        pass_filenames: false
+        files: ^content/.*\.md$
+
+      - id: oxipng
+        name: oxipng (lossless PNG compression)
+        language: system
+        entry: oxipng -o 4 --strip safe --alpha -q
+        types: [png]
+
+      - id: typos
+        name: typos (spell-check)
+        language: system
+        entry: typos --force-exclude
+        types_or: [markdown, html, scss, toml]
+
+      - id: zola-check
+        name: zola check (templates, internal links)
+        language: system
+        entry: zola check --skip-external-links
+        pass_filenames: false
+        files: ^(content|templates|sass|static)/|^zola\.toml$

@@ -1,0 +1,26 @@
+{#- Base for every page. -#}
+{%- set this = page | default(value = section) -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ this.title }}{% if this.title != config.title %} · {{ config.title }}{% endif %}</title>
+    {{ <seo page={this} /> }}
+    <link rel="stylesheet" href="{{ get_url(path = 'site.css') | safe }}">
+</head>
+<body>
+    {% include "partials/nav.html" %}
+
+    <main>
+        {% block main %}{% endblock main %}
+    </main>
+
+    <footer class="site-footer">
+        <span>&copy; {{ now() | date(format = "%Y") }} {{ config.title }}</span>
+        <span>
+            {%- for l in config.extra.social %}<a href="{{ l.url | safe }}">{{ l.name }}</a>{% endfor -%}
+        </span>
+    </footer>
+</body>
+</html>

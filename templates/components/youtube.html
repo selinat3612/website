@@ -1,0 +1,10 @@
+{#- A YouTube video, embedded without cookies.
+    Usage: {{ <youtube id="VIDEO_ID" title="Video title" caption="Optional *markdown*." /> }} -#}
+{% component youtube(id: string, title: string, caption = "") %}
+<figure class="youtube">
+    <div class="video-embed"><iframe src="https://www.youtube-nocookie.com/embed/{{ id }}" title="{{ title }}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+    {%- if caption %}
+    <figcaption>{{ caption | markdown(inline = true) | safe }}</figcaption>
+    {%- endif %}
+</figure>
+{% endcomponent youtube %}

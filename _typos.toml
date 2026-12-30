@@ -1,0 +1,9 @@
+# Spell-check config for the typos pre-commit hook.
+[files]
+extend-exclude = ["flake.lock", "*.png", "*.jpg", "*.svg"]
+
+[default.extend-words]
+# Add false positives here, e.g. `ba = "ba"`.
+
+[default.extend-identifiers]
+PNGs = "PNGs"

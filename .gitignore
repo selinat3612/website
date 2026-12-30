@@ -1,0 +1,17 @@
+.env
+/public
+/node_modules
+.DS_Store
+.wrangler/
+.direnv/
+.cache/
+/media/
+/static/processed_images/
+# Videos and other large binaries live in R2 (scripts/media.sh); a pre-commit hook and CI also refuse them.
+*.mp4
+*.m4v
+*.mov
+*.webm
+*.mkv
+*.avi
+*.gif

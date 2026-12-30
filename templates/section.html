@@ -1,0 +1,22 @@
+{#- A list of cards: Projects, Hobbies, or a collection of posts inside one of them (see "Collections" in AGENTS.md). -#}
+{% extends "base.html" %}
+
+{% block main %}
+<h1>{{ section.title }}</h1>
+<div class="prose">
+    {{ section.content | safe }}
+</div>
+{%- if section.pages or section.subsections %}
+<div class="cards">
+    {%- for path in section.subsections %}
+    {{ <card p={get_section(path = path)} /> }}
+    {%- endfor %}
+    {%- for p in section.pages %}
+    {{ <card p={p} /> }}
+    {%- endfor %}
+</div>
+{%- else %}
+<p>Nothing here yet.</p>
+{%- endif %}
+{% include "partials/backlinks.html" %}
+{% endblock main %}

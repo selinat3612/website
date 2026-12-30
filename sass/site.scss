@@ -1,0 +1,15 @@
+// The site's one stylesheet. Deliberately bare: just enough layout to read the pages.
+// The design is still to be made; replace any of this.
+
+:root { color-scheme: light dark; }
+*, *::before, *::after { box-sizing: border-box; }
+body { max-width: 60rem; margin: 0 auto; padding: 1rem; font: 1rem/1.5 system-ui, sans-serif; }
+img, video, iframe { max-width: 100%; }
+img { height: auto; }
+
+.topnav, .topnav-links { display: flex; flex-wrap: wrap; gap: 1rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; }
+.card > span { display: block; }
+.figure-group { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
+.video-embed iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; }
+.photo-todo { padding: 2rem; border: 1px dashed; }

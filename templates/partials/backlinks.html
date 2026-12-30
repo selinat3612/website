@@ -1,0 +1,12 @@
+{#- Pages whose text links to this one, so that a newer post shows up on the older page it follows. -#}
+{%- set this = page | default(value = section) -%}
+{%- if this.backlinks %}
+<nav class="backlinks" aria-labelledby="mentioned-in">
+    <h2 id="mentioned-in">Mentioned in</h2>
+    <ul>
+        {%- for link in this.backlinks %}
+        <li><a href="{{ link.permalink | safe }}">{{ link.title }}</a></li>
+        {%- endfor %}
+    </ul>
+</nav>
+{%- endif %}

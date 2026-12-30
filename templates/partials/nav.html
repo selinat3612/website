@@ -1,0 +1,19 @@
+{#- Site navigation, on every page: Projects and Hobbies once they have something in them, then every page
+    directly under content/ (the resume; an about page would show up by itself), by `weight`. Drafts don't show. -#}
+{%- set this = page | default(value = section) -%}
+{%- set home = get_section(path = "_index.md") -%}
+{%- set here = this.relative_path -%}
+<nav class="topnav" aria-label="Site">
+    <a class="brand" href="{{ get_url(path = '/') | safe }}"{% if here == "_index.md" %} aria-current="page"{% endif %}>{{ config.title }}</a>
+    <span class="topnav-links">
+        {%- for name in ["projects", "hobbies"] %}
+        {%- set sec = get_section(path = name ~ "/_index.md") %}
+        {%- if sec.pages or sec.subsections %}
+        <a href="{{ sec.permalink | safe }}"{% if here is starting_with(pat = name ~ "/") %} aria-current="page"{% endif %}>{{ sec.title }}</a>
+        {%- endif %}
+        {%- endfor %}
+        {%- for p in home.pages %}
+        <a href="{{ p.permalink | safe }}"{% if here == p.relative_path %} aria-current="page"{% endif %}>{{ p.title }}</a>
+        {%- endfor %}
+    </span>
+</nav>
