@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Fail if any commit in a range adds a file over the size limit or a video, archive or design file, even one a
 # later commit deletes (it would stay in history). CI runs it on every push and PR, so it also
-# catches commits made with --no-verify or outside the dev shell.
+# catches commits made with --no-verify or without the hooks installed.
 #
 #   scripts/check-blobs.sh origin/main..HEAD
 #   MAX_KB=2048 scripts/check-blobs.sh <range>
@@ -16,7 +16,7 @@ while read -r type sha size path; do
     if (( size > max )); then
         echo "check-blobs: $path is $((size / 1024)) KB (limit ${MAX_KB:-2048} KB)" >&2; bad=1
     fi
-    if [[ ${path,,} =~ $pattern ]]; then
+    if grep -qiE "$pattern" <<<"$path"; then
         echo "check-blobs: $path does not belong in git (videos: scripts/media.sh; design files: export to PNG or SVG)" >&2; bad=1
     fi
 done < <(git rev-list --objects "$range" -- | git cat-file --batch-check='%(objecttype) %(objectname) %(objectsize) %(rest)')

@@ -32,7 +32,7 @@ jobs:
         with:
           fetch-depth: 0 # check-blobs.sh reads every commit in the push
 
-      # Enforced here as well as in pre-commit, which --no-verify or a missing dev shell skips.
+      # Enforced here as well as in pre-commit, which --no-verify or not having the hooks installed skips.
       - name: No videos or oversized files in git
         run: |
           if [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
