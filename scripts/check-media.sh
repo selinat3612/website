@@ -7,7 +7,9 @@ cd "$(dirname "$0")/.."
 base=$(sed -n 's/^media_url *= *"\(.*\)"/\1/p' zola.toml)
 [[ -n $base ]] || { echo "check-media: no media_url in zola.toml" >&2; exit 1; }
 
-mapfile -t keys < <(grep -rhoE "media:[^]'\"[:space:]]+" content | sed 's/^media://' | sort -u)
+# Runs on the Bash 3.2 that macOS ships, so no mapfile.
+keys=()
+while IFS= read -r key; do keys+=("$key"); done < <(grep -rhoE "media:[^]'\"[:space:]]+" content | sed 's/^media://' | sort -u)
 [[ ${#keys[@]} -gt 0 ]] || exit 0
 
 missing=0

@@ -1,8 +1,30 @@
 # selina-tran.com
 
-Your portfolio site. It's intentionally plain right now: the pages and the publishing are in place, and the design is yours to make. You can do that by describing what you want to an AI agent, such as Claude Code, opened in this folder.
+Your portfolio site. It's intentionally plain right now: the pages and the publishing are in place, and the design is yours to make. You can do that by describing what you want to an AI agent, such as Claude Code, opened in the `website` folder.
 
-Not online yet? Start with [QUICKSTART.md](QUICKSTART.md).
+## Setting up your Mac
+
+You do this once, in the Terminal app.
+
+1. Install [Homebrew](https://brew.sh) by pasting the command from its home page. At the end it prints a couple of "Next steps" commands; run those too.
+2. Download the site. The sign-in opens your browser:
+
+   ```bash
+   brew install gh
+   gh auth login
+   gh repo clone selinat3612/website
+   cd website
+   ```
+
+3. Install the rest:
+
+   ```bash
+   scripts/setup-mac.sh
+   ```
+
+To see the site, run `scripts/preview.sh` and open the address it prints (usually <http://127.0.0.1:1111>), or ask your agent to. Press Control-C to stop it.
+
+To put the site online for the first time, follow [QUICKSTART.md](QUICKSTART.md).
 
 ## Asking for design changes
 

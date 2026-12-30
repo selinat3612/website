@@ -1,6 +1,6 @@
-# Git hooks. `nix develop` (or direnv) installs them; run all by hand with
+# Git hooks. scripts/setup-mac.sh, or entering the Nix shell, installs them; run all by hand with
 #   pre-commit run --all-files
-# The local hooks use tools from the dev shell (flake.nix), so commit from inside it.
+# The local hooks use tools from Brewfile (Mac) or flake.nix (commit from inside its shell).
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0

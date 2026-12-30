@@ -12,10 +12,15 @@ Selina Tran's portfolio: a static site built with [Zola](https://www.getzola.org
 
 ## Commands
 
-Run these in the dev shell (`direnv allow` once, or `nix develop -c <command>`). It also installs the git hooks.
+Tools and git hooks are set up in one of two ways. Use whichever the machine has, and don't install Nix on Selina's Mac.
+
+- **Mac (Selina):** `scripts/setup-mac.sh` installs the tools from `Brewfile` with Homebrew. Run commands directly. Scripts must work with the Bash 3.2 and BSD tools that macOS ships.
+- **Nix (Owen):** `direnv allow` once, or `nix develop -c <command>`.
+
+A tool added to one of `Brewfile` and `flake.nix` goes in the other too.
 
 ```bash
-zola serve --drafts           # preview at http://127.0.0.1:1111
+scripts/preview.sh            # preview, with drafts, at http://127.0.0.1:1111 (another port if that is taken: read its output)
 zola check --skip-external-links
 pre-commit run --all-files    # before finishing: templates, links, spelling, file sizes
 ```
@@ -52,4 +57,4 @@ A page can have its own layout with `template = "name.html"` in its front matter
 
 `.github/workflows/deploy.yml` deploys pushes to `main` to Cloudflare Pages, and pull requests to `https://<branch>.selina-tran-com.pages.dev`. `links.yml` checks external links weekly. First-time setup is in `QUICKSTART.md`.
 
-When bumping Zola, change `ZOLA_VERSION` and `ZOLA_SHA256` in both workflows and `zolaVersion` in `flake.nix`, then run `nix flake update`.
+When bumping Zola, change `ZOLA_VERSION` and `ZOLA_SHA256` in both workflows and `zolaVersion` in `flake.nix`, then run `nix flake update`. Homebrew always installs the newest Zola, so a Mac can get ahead of CI: if a build differs between the two, compare `zola --version` first.

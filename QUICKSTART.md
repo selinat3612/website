@@ -13,7 +13,7 @@ GitHub Actions builds the site. Cloudflare Pages serves it. Cloudflare R2, a sto
 
 The token is a password: it goes in the GitHub secret and nowhere else, not in a file or a chat. Uploading videos doesn't use it; that goes through `wrangler login` on your computer.
 
-Run the commands below from the repository, inside the dev shell (`direnv allow` or `nix develop`; see [AGENTS.md](AGENTS.md#commands)). For `npx` alone, [Node.js](https://nodejs.org) is enough.
+Set up your Mac first ([README](README.md#setting-up-your-mac)), then run the commands below in Terminal, from the `website` folder.
 
 ## 1. Domain
 
