@@ -1,0 +1,14 @@
+{#- A Markdown list, shown as a row of small boxes. Usage:
+
+        {% <points> %}
+        - **Title**\
+          Text.
+        - **Title**\
+          Text.
+        {% </points> %}
+-#}
+{% component points() %}
+<div class="points">
+{{ body | markdown | safe }}
+</div>
+{% endcomponent points %}

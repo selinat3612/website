@@ -1,25 +1,30 @@
 {#- A link to a page, or to a collection of posts (a section inside another). Usage: {{ <card p={page} /> }}
-    `thumbnail` in the page's [extra] is an image next to it, served as a WebP at most 800 px wide (an SVG as it is). -#}
-{% component card(p: map) %}
+    With summary={true} it also shows the longer `summary` from [extra].
+    `thumbnail` in the page's [extra] is an image next to it, served as a WebP at most 1200 px wide (an SVG as it is). -#}
+{% component card(p: map, summary = false) %}
 <a class="card" href="{{ p.permalink | safe }}">
-    {%- if p.extra.thumbnail and p.extra.thumbnail is ending_with(pat = ".svg") %}
-    <img src="{{ get_url(path = p.path ~ p.extra.thumbnail) | safe }}" alt="" loading="lazy">
-    {%- elif p.extra.thumbnail %}
-    {%- set file = p.colocated_path ~ p.extra.thumbnail %}
-    {%- set meta = get_image_metadata(path = file) %}
-    {%- set w = 800 %}{% if meta.width < 800 %}{% set w = meta.width %}{% endif %}
-    {%- set img = resize_image(path = file, width = w, op = "fit_width", format = "webp", quality = 85) %}
-    <img src="{{ img.url | safe }}" width="{{ img.width }}" height="{{ img.height }}" alt="" loading="lazy">
-    {%- endif %}
     <span class="card-title">{{ p.title }}</span>
     {%- if p.description %}
     <span class="card-desc">{{ p.description }}</span>
+    {%- endif %}
+    {%- if summary and p.extra.summary %}
+    <span class="card-summary">{{ p.extra.summary }}</span>
     {%- endif %}
     {%- if p.pages %}
     {%- set n = p.pages | length %}
     <span class="card-meta">{{ n }} post{% if n != 1 %}s{% endif %}</span>
     {%- elif p.date %}
     <span class="card-meta">{{ p.date | date(format = "%b %Y") }}</span>
+    {%- endif %}
+    <span class="card-arrow">{{ <arrow /> }}</span>
+    {%- if p.extra.thumbnail and p.extra.thumbnail is ending_with(pat = ".svg") %}
+    <img src="{{ get_url(path = p.path ~ p.extra.thumbnail) | safe }}" alt="" loading="lazy">
+    {%- elif p.extra.thumbnail %}
+    {%- set file = p.colocated_path ~ p.extra.thumbnail %}
+    {%- set meta = get_image_metadata(path = file) %}
+    {%- set w = 1200 %}{% if meta.width < 1200 %}{% set w = meta.width %}{% endif %}
+    {%- set img = resize_image(path = file, width = w, op = "fit_width", format = "webp", quality = 85) %}
+    <img src="{{ img.url | safe }}" width="{{ img.width }}" height="{{ img.height }}" alt="" loading="lazy">
     {%- endif %}
 </a>
 {% endcomponent card %}

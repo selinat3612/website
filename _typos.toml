@@ -7,3 +7,5 @@ extend-exclude = ["flake.lock", "*.png", "*.jpg", "*.svg"]
 
 [default.extend-identifiers]
 PNGs = "PNGs"
+Pilar = "Pilar"
+Canva = "Canva"

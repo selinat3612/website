@@ -1,6 +1,7 @@
 {#- A labeled gap for an image that isn't ready yet. Once it is, put the file next to the page
     and replace this with a figure. `grep -rn '<photo' content` lists what's still missing.
-    Usage: {{ <photo of="The final checkout screen" /> }} -#}
-{% component photo(of: string) %}
-<figure class="photo-todo"><span>Image to come</span>{{ of }}</figure>
+    Usage: {{ <photo of="The final checkout screen" /> }}
+    For a gap that isn't an image, change the label: label="Text to come". -#}
+{% component photo(of: string, label = "Image to come") %}
+<figure class="photo-todo"><span>{{ label }}</span>{{ of }}</figure>
 {% endcomponent photo %}

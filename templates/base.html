@@ -16,11 +16,13 @@
         {% block main %}{% endblock main %}
     </main>
 
-    <footer class="site-footer">
-        <span>&copy; {{ now() | date(format = "%Y") }} {{ config.title }}</span>
-        <span>
-            {%- for l in config.extra.social %}<a href="{{ l.url | safe }}">{{ l.name }}</a>{% endfor -%}
-        </span>
+    <footer class="connect" id="connect" aria-labelledby="connect-title">
+        <h2 id="connect-title">Let's Connect</h2>
+        <div class="connect-links">
+            {%- for l in config.extra.social %}
+            <a class="button" href="{{ l.url | safe }}">{{ l.name }} {{ <arrow /> }}</a>
+            {%- endfor %}
+        </div>
     </footer>
 </body>
 </html>

@@ -1,27 +1,18 @@
-{#- The home page: content/_index.md, then the projects and hobbies. -#}
+{#- The home page: the introduction, the projects, and the "special sauce" from content/_index.md. -#}
 {% extends "base.html" %}
 
 {% block main %}
-<header>
-    <h1>{{ section.title }}</h1>
-    {%- if section.extra.tagline %}<p class="tagline">{{ section.extra.tagline }}</p>{% endif %}
-    {%- if section.extra.links %}
-    <p class="links">
-        {%- for l in section.extra.links %}
-        <a href="{% if l.url is starting_with(pat = '@/') %}{{ get_url(path = l.url) | safe }}{% else %}{{ l.url | safe }}{% endif %}">{{ l.name }}</a>
-        {%- endfor %}
-    </p>
-    {%- endif %}
-</header>
+{% include "partials/header.html" %}
+{%- if section.content %}
 <div class="prose">
     {{ section.content | safe }}
 </div>
+{%- endif %}
 
-{%- for name in ["projects", "hobbies"] %}
-{%- set sec = get_section(path = name ~ "/_index.md") %}
+{%- set sec = get_section(path = "projects/_index.md") %}
 {%- if sec.pages or sec.subsections %}
-<section aria-labelledby="{{ name }}">
-    <h2 id="{{ name }}"><a href="{{ sec.permalink | safe }}">{{ sec.title }}</a></h2>
+<section aria-labelledby="projects">
+    <h2 id="projects" class="visually-hidden">What I've been up to</h2>
     <div class="cards">
         {%- for path in sec.subsections %}
         {{ <card p={get_section(path = path)} /> }}
@@ -32,5 +23,20 @@
     </div>
 </section>
 {%- endif %}
-{%- endfor %}
+
+{%- if section.extra.sauce %}
+{%- set sauce = section.extra.sauce %}
+{%- set rice = resize_image(path = sauce.image, width = 640, op = "fit_width", format = "webp", quality = 85) %}
+<section class="sauce" aria-labelledby="sauce">
+    <h2 id="sauce">{{ sauce.title }}</h2>
+    <p>{{ sauce.text }}</p>
+    <img src="{{ rice.url | safe }}" width="{{ rice.width }}" height="{{ rice.height }}" alt="{{ sauce.alt }}" loading="lazy">
+    <ul>
+        {%- for s in sauce.items %}
+        {%- set img = resize_image(path = s.image, width = 400, op = "fit_width", format = "webp", quality = 85) %}
+        <li><img src="{{ img.url | safe }}" width="{{ img.width }}" height="{{ img.height }}" alt="{{ s.alt }}" loading="lazy">{{ s.text }}</li>
+        {%- endfor %}
+    </ul>
+</section>
+{%- endif %}
 {% endblock main %}

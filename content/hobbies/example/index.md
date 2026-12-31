@@ -4,7 +4,7 @@
 draft = true
 title = "Example hobby"
 description = "One line shown on the card and under the title."
-date = 2026-12-30
+weight = 99 # its place in the list: 1 comes first
 [extra]
 # Optional: an image in this folder for the card.
 # thumbnail = "cover.png"

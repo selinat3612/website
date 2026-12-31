@@ -12,10 +12,11 @@ highlighting.dark_theme = "github-dark"
 smart_punctuation = true
 
 [extra]
-# Footer links, on every page.
+# The buttons under "Let's Connect", on every page.
 social = [
+    {name = "Email Me", url = "mailto:selinatran3612@gmail.com"},
+    {name = "Connect on LinkedIn", url = "https://www.linkedin.com/in/selinatran3"},
     {name = "GitHub", url = "https://github.com/selinat3612"},
-    # {name = "LinkedIn", url = "https://www.linkedin.com/in/..."},
 ]
 # R2 bucket for videos and other large files; content refers to them as "media:<key>"
 # (templates/components/figure.html). Upload with scripts/media.sh.
