@@ -1,15 +1,322 @@
-// The site's one stylesheet. Deliberately bare: just enough layout to read the pages.
-// The design is still to be made; replace any of this.
+// The site's one stylesheet, following Selina's Figma mockups (Home and the case study template, 1280 px wide).
 
-:root { color-scheme: light dark; }
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/inter.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+
+  --ink: #1e1e1e;      // titles, buttons
+  --text: #434343;     // body text
+  --subtitle: #5a5a5a; // the line under a page's title
+  --muted: #6f6f6f;    // labels, card descriptions. The mockup's #757575 is just short of readable contrast on --panel.
+  --page: #fff;
+  --panel: #f5f5f5;
+  --panel-edge: #e9e9e9;
+  --control: #e6e6e6;
+  --control-edge: #d9d9d9;
+
+  --radius: 2rem;
+  --gap: 1.5rem;
+  --gutter: 1rem;      // space at the sides of a phone screen
+  --width-text: 54rem;
+  --width-cards: 61.375rem;
+  --width-panel: 64rem;
+}
+
 *, *::before, *::after { box-sizing: border-box; }
-body { max-width: 60rem; margin: 0 auto; padding: 1rem; font: 1rem/1.5 system-ui, sans-serif; }
+body {
+  margin: 0;
+  padding: 1.5rem var(--gutter) 6rem;
+  background: var(--page);
+  color: var(--text);
+  font: 400 1.25rem/1.6 "Inter", system-ui, sans-serif;
+}
+h1, h2, h3, p, ul, ol, dl, dd, figure, blockquote { margin: 0; }
+h1, h2, h3 { color: var(--ink); line-height: 1.25; text-wrap: balance; }
 img, video, iframe { max-width: 100%; }
-img { height: auto; }
+img { display: block; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
-.topnav, .topnav-links { display: flex; flex-wrap: wrap; gap: 1rem; }
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; }
-.card > span { display: block; }
-.figure-group { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// Navigation
+
+.topnav {
+  display: flex;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 2px;
+  border: 1px solid #e5e5e5;
+  border-radius: 99rem;
+  background: var(--page);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 10%);
+
+  a {
+    min-width: 6.625rem;
+    padding: 0.625rem 1rem;
+    border-radius: 99rem;
+    color: var(--muted);
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    text-align: center;
+    text-decoration: none;
+  }
+  a[aria-current] { background: var(--panel); }
+}
+
+// The top of a page: number, title, a line under it, tags
+
+.page-header {
+  max-width: var(--width-text);
+  margin: 5rem auto 2.5rem;
+  text-align: center;
+
+  h1 { font-size: 2rem; font-weight: 700; }
+}
+.page-number { color: var(--ink); font-size: 6rem; font-weight: 500; line-height: 1.1; }
+.tagline { margin-top: 0.5rem; color: var(--subtitle); font-size: 1.5rem; line-height: 1.4; text-wrap: balance; }
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+  margin-top: 1rem;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 0.625rem 1rem;
+    border-radius: 99rem;
+    background: var(--panel);
+    color: var(--ink);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+}
+.page-header .links { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 1rem; }
+
+// Small gray capitals: the headings in a page's text, and the labels in the fact boxes
+
+@mixin label {
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  text-transform: uppercase;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: var(--gap);
+  max-width: var(--width-text);
+  margin: 3rem auto 2rem;
+
+  div { padding: 1.5rem; border: 1px solid var(--panel-edge); border-radius: var(--radius); background: var(--panel); }
+  dt { @include label; margin-bottom: 0.375rem; }
+  dd { line-height: 1.35; }
+}
+
+// Cards linking to a project. Rows of one wide card, two halves, and one wide, over and over.
+
+.cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+  max-width: var(--width-cards);
+  margin: 0 auto;
+}
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 2rem 2rem 0;
+  border: 1px solid var(--panel-edge);
+  border-radius: var(--radius);
+  background: var(--panel);
+  text-decoration: none;
+
+  &:nth-child(4n + 1), &:nth-child(4n), &:nth-child(4n + 2):last-child { grid-column: 1 / -1; }
+
+  img {
+    width: 100%;
+    max-width: 44rem;
+    height: 15rem;
+    flex: none;
+    margin: auto auto 0;
+    border-radius: 1rem 1rem 0 0;
+    object-fit: cover;
+  }
+  &:nth-child(4n + 1) img, &:nth-child(4n) img, &:nth-child(4n + 2):last-child img { height: 23rem; }
+}
+.card-title { padding-right: 4rem; color: var(--ink); font-size: 2rem; font-weight: 700; line-height: 1.25; }
+.card-desc, .card-summary, .card-meta { margin-top: 0.75rem; color: var(--muted); line-height: 1.25; }
+.card-summary { font-size: 1rem; line-height: 1.5; }
+.card > :has(+ .card-arrow) { margin-bottom: 1.5rem; }
+.card-arrow {
+  position: absolute;
+  top: 1.125rem;
+  right: 1.125rem;
+  display: grid;
+  place-items: center;
+  width: 3.0625rem;
+  height: 3.0625rem;
+  border: 2px solid var(--control-edge);
+  border-radius: 50%;
+  background: var(--control);
+  color: var(--muted);
+}
+
+// A page's text. Images sit in panels a little wider than the text.
+
+.prose {
+  max-width: var(--width-text);
+  margin: 0 auto;
+
+  > * + * { margin-top: 1.25rem; }
+  h2 { @include label; margin-top: 3rem; }
+  h2 + * { margin-top: 0.25rem; }
+  h2 + .points { margin-top: 1rem; }
+  h3 { margin-top: 2rem; font-size: 1.25rem; font-weight: 700; }
+  h3 + * { margin-top: 0.5rem; }
+  strong { color: var(--ink); font-weight: 600; }
+  ul, ol { padding-left: 1.5rem; }
+
+  > figure, > blockquote {
+    width: min(var(--width-panel), 100vw - 2 * var(--gutter));
+    margin: 3rem 0 3rem 50%;
+    padding: 5rem;
+    border: 1px solid var(--panel-edge);
+    border-radius: var(--radius);
+    background: var(--panel);
+    transform: translateX(-50%);
+  }
+  > blockquote {
+    padding-block: 3rem;
+    color: var(--ink);
+    font-size: 1.5rem;
+    font-weight: 500;
+    line-height: 1.4;
+    text-align: center;
+
+    p + p { margin-top: 0.75rem; color: var(--muted); font-size: 1rem; font-weight: 400; }
+  }
+  > figure img { width: auto; max-height: 40rem; margin: 0 auto; border-radius: 1rem; }
+}
+figcaption { margin-top: 1.5rem; color: var(--muted); font-size: 1rem; text-align: center; }
+.figure-group {
+  display: grid;
+  grid-template-columns: repeat(var(--columns, 2), 1fr);
+  gap: 1rem;
+  align-items: center;
+}
+// Photos of different shapes, cropped to match
+.figure-crop .figure-group img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
 .video-embed iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; }
-.photo-todo { padding: 2rem; border: 1px dashed; }
+.photo-todo { color: var(--muted); text-align: center; }
+.photo-todo span { display: block; @include label; }
+
+// A list shown as a row of small boxes
+
+.points ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: var(--gap);
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding: 1.5rem;
+    border: 1px solid var(--panel-edge);
+    border-radius: var(--radius);
+    background: var(--panel);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+}
+
+// "Special sauce", on the home page
+
+.sauce {
+  max-width: var(--width-cards);
+  margin: 6rem auto 0;
+  text-align: center;
+
+  h2 { font-size: 2rem; font-weight: 700; }
+  > p { max-width: 40rem; margin: 0.5rem auto 0; color: var(--subtitle); }
+  > img { width: 20rem; margin: 2rem auto; }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--gap);
+    padding: 0;
+    list-style: none;
+  }
+  li { padding: 2rem; border: 1px solid var(--panel-edge); border-radius: var(--radius); background: var(--panel); font-size: 1rem; line-height: 1.5; }
+  li img { width: 12rem; margin: 0 auto 1.5rem; }
+}
+
+.backlinks { max-width: var(--width-text); margin: 3rem auto 0; h2 { @include label; } }
+
+// "Let's Connect", at the bottom of every page
+
+.connect {
+  max-width: var(--width-panel);
+  margin: 3rem auto 0;
+  padding: 2rem;
+  border: 1px solid var(--panel-edge);
+  border-radius: var(--radius);
+  background: var(--panel);
+  text-align: center;
+
+  h2 { font-size: 2rem; font-weight: 700; }
+}
+.connect-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem var(--gap); margin-top: 1rem; }
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 2.375rem;
+  border: 2px solid var(--control-edge);
+  border-radius: 99rem;
+  background: var(--page);
+  color: var(--ink);
+  font-weight: 500;
+  line-height: 1.6;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+// The mockups only show desktop. On narrower screens the same pieces stack.
+
+@media (max-width: 48rem) {
+  body { font-size: 1.125rem; padding-bottom: 3rem; }
+  .topnav a { min-width: 0; padding-inline: clamp(0.5rem, 2.8vw, 1rem); }
+  .page-header { margin-top: 3rem; }
+  .page-number { font-size: 4.5rem; }
+  .tagline { font-size: 1.25rem; }
+  .cards, .sauce ul { grid-template-columns: minmax(0, 1fr); }
+  .card { padding: 1.5rem 1.5rem 0; }
+  .card.card img { height: 14rem; }
+  .connect { padding-inline: 1rem; }
+  .button { padding-inline: 1.5rem; }
+  .prose > figure, .prose > blockquote { margin-block: 2rem; padding: 1.5rem; }
+  .figure-group { grid-template-columns: 1fr; }
+  .figure-crop .figure-group { grid-template-columns: 1fr 1fr; }
+}

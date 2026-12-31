@@ -4,6 +4,7 @@
         Caption.
         {% </figure> %}
 
+    * Several images share a panel, two to a row, or `columns={4}`. `crop={true}` crops them all to the same shape.
     * PNG and JPEG files next to the page are served as resized WebP (800 and 1600 px wide, never wider
       than the original), with width and height set so the page doesn't jump. The original stays in git as
       the source. Images over 800 px wide, and SVGs, link to the larger file.
@@ -13,11 +14,11 @@
     * Videos must come from R2: a local .mp4 or .webm fails the build. They default to `controls preload="metadata"`;
       pass source_attributes={['autoplay muted loop playsinline']} for a GIF-like loop.
 -#}
-{% component figure(src: array, alt = [], subcaption = [], source_attributes = [], @page = none, @section = none, @config = none) -%}
+{% component figure(src: array, alt = [], subcaption = [], source_attributes = [], columns = 2, crop = false, @page = none, @section = none, @config = none) -%}
 {%- set this = page or section %}
-<figure>
+<figure{% if crop %} class="figure-crop"{% endif %}>
 {%- if src | length > 1 %}
-    <div class="figure-group">
+    <div class="figure-group" style="--columns: {{ columns }}">
 {%- endif %}
 {%- for item in src %}
     {%- if src | length > 1 %}

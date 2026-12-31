@@ -1,16 +1,15 @@
-{#- Every page: projects, hobbies, posts, the resume. -#}
+{#- Every page: projects, hobbies, posts, about, the resume. `facts` in [extra] are the boxes under the title. -#}
 {% extends "base.html" %}
 
 {% block main %}
 <article>
-    <h1>{{ page.title }}</h1>
-    {%- if page.description %}<p class="tagline">{{ page.description }}</p>{% endif %}
-    {%- if page.extra.links %}
-    <p class="links">
-        {%- for l in page.extra.links %}
-        <a href="{% if l.url is starting_with(pat = '@/') %}{{ get_url(path = l.url) | safe }}{% else %}{{ l.url | safe }}{% endif %}">{{ l.name }}</a>
+    {% include "partials/header.html" %}
+    {%- if page.extra.facts %}
+    <dl class="facts">
+        {%- for f in page.extra.facts %}
+        <div><dt>{{ f.label }}</dt><dd>{{ f.value }}</dd></div>
         {%- endfor %}
-    </p>
+    </dl>
     {%- endif %}
     <div class="prose">
         {{ page.content | safe }}

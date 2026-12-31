@@ -1,0 +1,26 @@
+{#- The top of a page. From its front matter: `heading` in [extra] replaces the title, `headline` replaces the
+    description under it, and `tags` are pills. A project is numbered by its place in the list. -#}
+{%- set this = page | default(value = section) -%}
+{%- set line = this.extra.headline or this.description -%}
+<header class="page-header">
+    {%- if this.relative_path is starting_with(pat = "projects/") %}
+    {%- set projects = get_section(path = "projects/_index.md") %}
+    {%- for p in projects.pages %}{% if p.relative_path == this.relative_path %}
+    <p class="page-number" aria-hidden="true">{% if loop.index < 10 %}0{% endif %}{{ loop.index }}</p>
+    {%- endif %}{% endfor %}
+    {%- endif %}
+    <h1>{{ this.extra.heading or this.title }}</h1>
+    {%- if line %}<p class="tagline">{{ line }}</p>{% endif %}
+    {%- if this.extra.tags %}
+    <ul class="tags" aria-label="Skills">
+        {%- for t in this.extra.tags %}<li>{{ t }}</li>{% endfor -%}
+    </ul>
+    {%- endif %}
+    {%- if this.extra.links %}
+    <p class="links">
+        {%- for l in this.extra.links %}
+        <a href="{% if l.url is starting_with(pat = '@/') %}{{ get_url(path = l.url) | safe }}{% else %}{{ l.url | safe }}{% endif %}">{{ l.name }}</a>
+        {%- endfor %}
+    </p>
+    {%- endif %}
+</header>

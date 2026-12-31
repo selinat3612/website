@@ -4,7 +4,7 @@ Selina Tran's portfolio: a static site built with [Zola](https://www.getzola.org
 
 ## Working with Selina
 
-- The site is deliberately unstyled scaffolding. Don't add visual design (colors, fonts, spacing, effects, layout ideas) that wasn't asked for. If a request leaves a choice open that matters, ask, or offer two or three options.
+- The design follows Selina's Figma mockups of the home page and a case study: white page, gray rounded panels, Inter. Reuse its pieces and the values at the top of `sass/site.scss`. Don't add visual design (colors, fonts, spacing, effects, layout ideas) that wasn't asked for. If a request leaves a choice open that matters, ask, or offer two or three options.
 - Never invent content about Selina: no made-up bio, projects, clients, quotes or numbers. Ask, or leave a visible gap (`photo` for images).
 - Explain changes in terms of what they look like, not the code. Say which page to open to see them.
 - Keep it accessible: semantic HTML, alt text, visible keyboard focus, readable contrast. If a requested design conflicts with this, say so.
@@ -30,18 +30,19 @@ New files must be `git add`ed for the hooks to see them. Spell-check false posit
 ## Where things are
 
 - `sass/site.scss`: the only stylesheet. Split it into partials as it grows.
-- `templates/base.html`: the frame of every page. `index.html` is the home page, `section.html` a list of cards, `page.html` everything else. `partials/` has the navigation and backlinks.
-- `templates/components/`: `card`, `figure`, `photo`, `youtube` and `seo`. Usage is at the top of each file.
-- `content/`: the pages, in Markdown. `content/_index.md` is the introduction on the home page.
-- `zola.toml`: site address, footer links (`social`), media address.
-- `static/`: create it for files served as they are, such as fonts and scripts.
+- `templates/base.html`: the frame of every page. `index.html` is the home page, `section.html` a list of cards, `page.html` everything else. `partials/` has the navigation, page header and backlinks.
+- `templates/components/`: `arrow`, `card`, `figure`, `photo`, `points`, `youtube` and `seo`. Usage is at the top of each file.
+- `content/`: the pages, in Markdown. `content/_index.md` is the introduction and the "special sauce" on the home page.
+- `zola.toml`: site address, the "Let's Connect" buttons (`social`), media address.
+- `static/`: files served as they are, such as fonts and scripts. The font, `fonts/inter.woff2`, is cut down to Latin and Vietnamese letters, weights 400 to 700.
 
 A page can have its own layout with `template = "name.html"` in its front matter.
 
 ## Content
 
 - A project or hobby is `content/<projects|hobbies>/<name>/index.md`, with its images next to it. Copy an `example` folder. `draft = true` keeps it off the site.
-- Projects and Hobbies appear in the navigation and on the home page once they have a published page. A page directly under `content/`, such as `content/resume/index.md`, gets its own navigation link, ordered by `weight`.
+- Projects and hobbies are ordered by `weight`, 1 first; a project's big number is its place in that order. In `[extra]`, `thumbnail` is the card's image, `summary` the longer text on the Projects page, `headline` a different line under the title on the page itself, `tags` the pills, and `facts` the boxes such as Role and Timeline.
+- Projects and Hobbies (titled "Fun") appear in the navigation once they have a published page, and projects also on the home page. A page directly under `content/`, such as `content/resume/index.md`, gets its own navigation link, ordered by `weight`, after them, or before them with `nav_first = true` in `[extra]`.
 - **Collections:** for a topic with several posts, rename its `index.md` to `_index.md`, add `sort_by = "date"`, and put each post in `<name>/<post>/index.md`. It stays one card. Links to it need the new file name.
 - Link between pages with `[text](@/projects/name/index.md)`. The target then lists the link under "Mentioned in".
 - `card.png` (1200 × 630) in `content/`, or next to a page, is the link-preview image.

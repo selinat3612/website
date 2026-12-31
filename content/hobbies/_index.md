@@ -1,5 +1,7 @@
 +++
-title = "Hobbies"
+title = "Fun"
 description = "Things Selina Tran makes outside of work."
-sort_by = "date"
+sort_by = "weight"
+[extra]
+headline = "Fun things I've been up to"
 +++
